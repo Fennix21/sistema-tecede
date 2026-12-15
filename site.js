@@ -47,6 +47,11 @@ function calcular() {
 calcular();
 
 // ===== Captura de correos (guía gratuita) =====
+// Avisa a MailerLite de cada visita para que la "Conversión" del formulario sea real.
+if (ML_ACCOUNT && ML_FORM) {
+  fetch("https://assets.mailerlite.com/jsonp/" + ML_ACCOUNT + "/forms/" + ML_FORM + "/takel", { mode: "no-cors" }).catch(() => {});
+}
+
 $("capture").addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = e.currentTarget;
