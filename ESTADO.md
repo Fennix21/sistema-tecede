@@ -23,11 +23,13 @@ Para quién es / no es · Postular (abre WhatsApp con mensaje listo) · Pregunta
 
 ## Pendiente
 - Testimonios reales cuando existan (no inventar).
-- **Captura de correos (hecho en local, SIN subir):** sección `#guia` en index.html +
-  `guia.html` (lead magnet "Las 6 fugas", autodiagnóstico, noindex) + `ML_ACCOUNT`/`ML_FORM`
-  vacíos en site.js. Falta: cuenta MailerLite aprobada → verificar tecede.com (DNS) → crear
-  grupo "Guía 6 fugas" + formulario embebido → pegar IDs → subir. No hacer push antes: el
-  formulario diría "aún no está conectado" en la web pública.
+- **Captura de correos EN VIVO:** sección `#guia` + `guia.html` (lead magnet, noindex).
+  MailerLite cuenta 2869440, formulario 206885060143482862 → grupo "Guía 6 fugas", double
+  opt-in ON, reCAPTCHA OFF (si se activa, el formulario propio deja de funcionar).
+  Prueba real con martin@tecede.com → `{"success":true}`. El formulario de MailerLite no
+  tiene campo Nombre: comprobar si `fields[name]` se guarda.
+- Falta en MailerLite: traducir el correo de double opt-in (viene en inglés) y crear la
+  automatización con los 9 correos (remitente "Martin Cordova" <martin@tecede.com>).
 - Secuencia de 9 correos lista en `privado/secuencia-correos.md` (gitignored) para pegar en
   la automatización de MailerLite.
 - Reenvío martin@tecede.com → piensaensistemas@gmail.com ACTIVO (verificado por SMTP).
