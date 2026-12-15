@@ -23,5 +23,9 @@ Para quién es / no es · Postular (abre WhatsApp con mensaje listo) · Pregunta
 
 ## Pendiente
 - Testimonios reales cuando existan (no inventar).
-- Publicar (Vercel u otro) y dominio.
-- No es repo git todavía.
+- Dominio propio (opcional).
+
+## Publicación
+- En vivo: https://fennix21.github.io/sistema-tecede/ (GitHub Pages, rama `main`).
+- Repo público: github.com/Fennix21/sistema-tecede. Para actualizar: commit + push a `main`
+  y Pages se reconstruye solo (~1 min).
