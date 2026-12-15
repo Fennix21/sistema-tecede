@@ -23,9 +23,9 @@ Para quién es / no es · Postular (abre WhatsApp con mensaje listo) · Pregunta
 
 ## Pendiente
 - Testimonios reales cuando existan (no inventar).
-- Dominio propio (opcional).
+- Captura de correos con MailerLite + lead magnet (falta cuenta MailerLite y verificar dominio). Reenvío de correo gratis de Namecheap para martin@tecede.com, aún sin configurar.
 
 ## Publicación
-- En vivo: https://fennix21.github.io/sistema-tecede/ (GitHub Pages, rama `main`).
+- En vivo: https://tecede.com (GitHub Pages, rama `main`; dominio en Namecheap con 4 A a 185.199.108-111.153 + CNAME www → fennix21.github.io; archivo `CNAME` en el repo; HTTPS forzado). El enlace viejo fennix21.github.io/sistema-tecede redirige solo.
 - Repo público: github.com/Fennix21/sistema-tecede. Para actualizar: commit + push a `main`
   y Pages se reconstruye solo (~1 min).
