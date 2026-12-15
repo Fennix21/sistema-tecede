@@ -23,7 +23,19 @@ Para quién es / no es · Postular (abre WhatsApp con mensaje listo) · Pregunta
 
 ## Pendiente
 - Testimonios reales cuando existan (no inventar).
-- Captura de correos con MailerLite + lead magnet (falta cuenta MailerLite y verificar dominio). Reenvío de correo gratis de Namecheap para martin@tecede.com, aún sin configurar.
+- **Captura de correos (hecho en local, SIN subir):** sección `#guia` en index.html +
+  `guia.html` (lead magnet "Las 6 fugas", autodiagnóstico, noindex) + `ML_ACCOUNT`/`ML_FORM`
+  vacíos en site.js. Falta: cuenta MailerLite aprobada → verificar tecede.com (DNS) → crear
+  grupo "Guía 6 fugas" + formulario embebido → pegar IDs → subir. No hacer push antes: el
+  formulario diría "aún no está conectado" en la web pública.
+- Secuencia de 9 correos lista en `privado/secuencia-correos.md` (gitignored) para pegar en
+  la automatización de MailerLite.
+- Reenvío martin@tecede.com → piensaensistemas@gmail.com ACTIVO (verificado por SMTP).
+- DNS de MailerLite puestos: CNAME litesrv._domainkey, TXT de verificación y SPF unido
+  `v=spf1 include:_spf.mlsend.com include:spf.efwd.registrar-servers.com ~all`.
+  **Trampa:** en Namecheap el reenvío SOLO funciona con Mail Settings = "Email Forwarding";
+  con "Custom MX" las reglas se desactivan aunque los MX sean los mismos. Con "Email
+  Forwarding" + un SPF propio en Host Records, Namecheap retira su SPF con candado (queda uno).
 
 ## Publicación
 - En vivo: https://tecede.com (GitHub Pages, rama `main`; dominio en Namecheap con 4 A a 185.199.108-111.153 + CNAME www → fennix21.github.io; archivo `CNAME` en el repo; HTTPS forzado). El enlace viejo fennix21.github.io/sistema-tecede redirige solo.
