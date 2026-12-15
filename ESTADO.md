@@ -12,16 +12,34 @@ morado de marca, verde para acción). Vista previa local: `.claude/launch.json`
 (`python -m http.server 5173`).
 
 ## Secciones
-Hero · El trato (lo que entregas vs. lo que recibes) + círculo del estancamiento ·
-Calculadora del valor real de la hora · Los 6 pasos TECEDE · 4 entornos ·
-Para quién es / no es · Postular (abre WhatsApp con mensaje listo) · Preguntas.
+Hero (+ vídeo) · El trato (lo que entregas vs. lo que recibes) + círculo del estancamiento ·
+Calculadora del valor real de la hora · Guía 6 fugas · Los 6 pasos TECEDE (anillo + línea
+de pasos) · 4 entornos (iconos de trazo propios) · Para quién es / no es · Postular (abre
+WhatsApp con mensaje listo) · Preguntas · Cierre con botón.
+
+## Vídeo del hero (2026-12-15)
+- Se configura arriba de `site.js`: `VIDEO_YOUTUBE` (solo el ID) **o** `VIDEO_MP4` (archivo
+  en el repo, p. ej. `media/propuesta.mp4`, 540p H.264), más `VIDEO_PORTADA`, `VIDEO_DURACION`
+  y `VIDEO_VERTICAL` (9:16). Con todo vacío el bloque no aparece y el hero se ve completo.
+- Portada ligera: el reproductor (youtube-nocookie o `<video>`) solo se carga al pulsar.
+- En el móvil el vídeo va justo debajo del titular (antes del párrafo), en escritorio debajo
+  del párrafo y encima de los botones.
+- **Lección:** nada de animación de entrada (opacidad 0) en el hero: retrasa el titular y los
+  botones, y en una pestaña lenta se quedan invisibles. Las apariciones solo al hacer scroll.
 
 ## Hecho (2026-12-14)
 - Primera versión completa. Auditada por script: contraste ≥4,5:1, nada <13 px,
   tocables ≥48 px, sin desborde a 375 px. Calculadora verificada (1800/12h/6d → S/5.77).
 - WhatsApp de postulaciones: 51925965782 (constante `WHATSAPP` en `site.js`).
 
+## Rediseño (2026-12-15)
+- Cabecera con menú en escritorio; en el móvil, barra fija abajo "Quiero mi plaza" que sale
+  al pasar el hero y se esconde sobre los formularios (#guia, #aplicar, #final).
+- Auditado por script a 375 px y 1280 px: contraste ≥4,5:1, nada <13 px, tocables ≥48 px,
+  sin desborde. `guia.html` comparte `site.css` y se revisó que sigue igual.
+
 ## Pendiente
+- Subir el vídeo y rellenar la configuración de `site.js`.
 - Testimonios reales cuando existan (no inventar).
 - **Captura de correos EN VIVO:** sección `#guia` + `guia.html` (lead magnet, noindex).
   MailerLite cuenta 2869440, formulario 206885060143482862 → grupo "Guía 6 fugas", double

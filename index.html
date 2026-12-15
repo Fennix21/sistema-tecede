@@ -2,55 +2,86 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sistema TECEDE — Recupera tu tiempo y tu energía</title>
 <meta name="description" content="Trabajas 8 a 12 horas por menos de S/2,000. El Sistema TECEDE te ayuda a recuperar tu tiempo y tu energía para invertirlos en capacidades que resuelven problemas de alto impacto.">
+<meta name="theme-color" content="#090917">
+<link rel="canonical" href="https://tecede.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tecede.com/">
 <meta property="og:title" content="Sistema TECEDE — Recupera tu tiempo y tu energía">
 <meta property="og:description" content="El sistema tradicional quita más de lo que da. Buscamos 100 personas que quieran salir del estancamiento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-<header class="top">
+<a class="skip" href="#enemigo">Saltar al contenido</a>
+
+<header class="top" id="top">
   <div class="wrap top-in">
     <a href="#inicio" class="logo" aria-label="Sistema TECEDE, ir al inicio">
       <span class="logo-mark" aria-hidden="true">T</span>
       <span>Sistema TECEDE</span>
     </a>
-    <a href="#aplicar" class="btn btn-sm">Quiero mi plaza</a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#enemigo">El problema</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#sistema">El sistema</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a href="#aplicar" class="btn btn-sm top-cta">Quiero mi plaza</a>
   </div>
 </header>
 
 <main id="inicio">
 
-  <!-- 1. HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <p class="kicker">Para quien trabaja mucho y avanza poco</p>
-      <h1>Trabajas <span class="hl">8 a 12 horas</span> al día por menos de <span class="hl">S/2,000</span>.<br>¿Quién está ganando ese trato?</h1>
-      <p class="lead">No solo entregas tu tiempo. Entregas tu energía, tu salud y tu claridad. El <strong>Sistema TECEDE</strong> te ayuda a recuperarlas y a invertirlas en capacidades que resuelven problemas de alto impacto, los que sí se pagan bien.</p>
-      <div class="hero-ctas">
-        <a href="#aplicar" class="btn">Quiero una de las 100 plazas</a>
-        <a href="#calculadora" class="btn btn-ghost">Calcular cuánto vale mi hora</a>
+  <!-- 1. HERO + VÍDEO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="pill"><span class="dot" aria-hidden="true"></span>Solo 100 plazas<span class="pill-more"> · Para quien trabaja mucho y avanza poco</span></p>
+      <h1>Trabajas <span class="hl">8 a 12 horas</span> al día por menos de <span class="hl">S/2,000</span>. ¿Quién está ganando ese trato?</h1>
+      <p class="lead hero-lead">No solo entregas tu tiempo. Entregas tu energía, tu salud y tu claridad. El <strong>Sistema TECEDE</strong> te ayuda a recuperarlas y a invertirlas en capacidades que resuelven problemas de alto impacto, los que sí se pagan bien.</p>
+
+      <!-- El vídeo se configura en site.js (VIDEO_YOUTUBE o VIDEO_MP4). Sin vídeo, este bloque no se muestra. -->
+      <div class="hero-media" id="hero-media" hidden>
+        <button type="button" class="video" id="video-btn" aria-label="Reproducir el vídeo de la propuesta">
+          <img class="video-poster" id="video-poster" alt="" decoding="async" hidden>
+          <span class="video-art" aria-hidden="true">TECEDE</span>
+          <span class="video-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
+          </span>
+          <span class="video-label">Mira la propuesta<span id="video-dur"></span></span>
+        </button>
       </div>
-      <p class="note">Solo 100 personas. Sin promesas mágicas: un sistema para dejar de trabajar tanto por tan poco.</p>
+
+      <div class="hero-ctas">
+        <a href="#aplicar" class="btn btn-lg">Quiero una de las 100 plazas
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#calculadora" class="btn btn-ghost btn-lg">Calcular cuánto vale mi hora</a>
+      </div>
+      <p class="note">Sin promesas mágicas: un sistema para dejar de trabajar tanto por tan poco.</p>
     </div>
   </section>
 
   <!-- 2. EL ENEMIGO -->
   <section class="sec" id="enemigo">
     <div class="wrap">
-      <p class="kicker">El problema no eres tú</p>
-      <h2>El sistema tradicional quita más de lo que da</h2>
-      <p class="lead">Te dijeron que el trato era justo: tu tiempo a cambio de dinero. Pero la factura real es mucho más larga.</p>
+      <header class="sec-head rv">
+        <p class="kicker">El problema no eres tú</p>
+        <h2>El sistema tradicional quita más de lo que da</h2>
+        <p class="lead">Te dijeron que el trato era justo: tu tiempo a cambio de dinero. Pero la factura real es mucho más larga.</p>
+      </header>
 
-      <div class="trade">
+      <div class="trade rv">
         <div class="trade-col trade-give">
           <h3>Lo que entregas</h3>
-          <ul>
+          <ul class="give-list">
             <li><strong>Tiempo:</strong> 8 a 12 horas, más el traslado.</li>
             <li><strong>Energía:</strong> llegas a casa sin fuerza para nada más.</li>
             <li><strong>Salud física:</strong> mala comida, poco sueño, cero movimiento.</li>
@@ -58,15 +89,16 @@
             <li><strong>Futuro:</strong> los años en que podías construir algo propio.</li>
           </ul>
         </div>
-        <div class="trade-vs" aria-hidden="true">a cambio de</div>
+        <div class="trade-vs" aria-hidden="true"><span>a cambio de</span></div>
         <div class="trade-col trade-get">
           <h3>Lo que recibes</h3>
           <p class="big-num">&lt; S/2,000</p>
+          <p class="big-sub">al mes</p>
           <p>Un sueldo que alcanza para sobrevivir, no para invertir en ti: ni mejor comida para pensar mejor, ni educación, ni herramientas para emprender.</p>
         </div>
       </div>
 
-      <div class="loop-bad">
+      <div class="loop-bad rv">
         <h3>El círculo del estancamiento</h3>
         <ol class="chain">
           <li>Trabajas tanto que no te queda tiempo</li>
@@ -75,7 +107,11 @@
           <li>Problemas baratos pagan poco</li>
           <li>Ganas poco, así que tienes que trabajar más</li>
         </ol>
-        <p class="muted">No es falta de ganas ni de disciplina. Es un diseño que te mantiene ocupado para que no tengas recursos para salir.</p>
+        <p class="loop-back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          Y vuelta a empezar
+        </p>
+        <p class="muted loop-note">No es falta de ganas ni de disciplina. Es un diseño que te mantiene ocupado para que no tengas recursos para salir.</p>
       </div>
     </div>
   </section>
@@ -83,44 +119,48 @@
   <!-- 3. CALCULADORA -->
   <section class="sec sec-alt" id="calculadora">
     <div class="wrap">
-      <p class="kicker">Haz la cuenta tú mismo</p>
-      <h2>¿Cuánto vale de verdad tu hora?</h2>
-      <p class="lead">Tu sueldo no paga solo las horas de oficina. También paga el traslado, el cansancio y la vida que se queda en pausa. Pon tus números.</p>
+      <header class="sec-head rv">
+        <p class="kicker">Haz la cuenta tú mismo</p>
+        <h2>¿Cuánto vale de verdad tu hora?</h2>
+        <p class="lead">Tu sueldo no paga solo las horas de oficina. También paga el traslado, el cansancio y la vida que se queda en pausa. Pon tus números.</p>
+      </header>
 
-      <form class="calc" id="calc" onsubmit="return false">
-        <label class="field">
-          <span>Sueldo mensual (S/)</span>
-          <input type="number" id="c-sueldo" inputmode="numeric" min="0" value="1800">
-        </label>
-        <label class="field">
-          <span>Horas de trabajo al día</span>
-          <input type="number" id="c-horas" inputmode="decimal" min="0" max="24" step="0.5" value="10">
-        </label>
-        <label class="field">
-          <span>Horas de traslado al día (ida y vuelta)</span>
-          <input type="number" id="c-traslado" inputmode="decimal" min="0" max="12" step="0.5" value="2">
-        </label>
-        <label class="field">
-          <span>Días de trabajo a la semana</span>
-          <input type="number" id="c-dias" inputmode="numeric" min="1" max="7" value="6">
-        </label>
-      </form>
+      <div class="calc-box rv">
+        <form class="calc" id="calc" onsubmit="return false">
+          <label class="field">
+            <span class="field-label">Sueldo mensual</span>
+            <span class="ctl has-pre"><span class="affix pre" aria-hidden="true">S/</span><input type="number" id="c-sueldo" inputmode="numeric" min="0" value="1800"></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Horas de trabajo al día</span>
+            <span class="ctl"><input type="number" id="c-horas" inputmode="decimal" min="0" max="24" step="0.5" value="10"><span class="affix" aria-hidden="true">h</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Traslado al día (ida y vuelta)</span>
+            <span class="ctl"><input type="number" id="c-traslado" inputmode="decimal" min="0" max="12" step="0.5" value="2"><span class="affix" aria-hidden="true">h</span></span>
+          </label>
+          <label class="field">
+            <span class="field-label">Días de trabajo a la semana</span>
+            <span class="ctl"><input type="number" id="c-dias" inputmode="numeric" min="1" max="7" value="6"><span class="affix" aria-hidden="true">días</span></span>
+          </label>
+        </form>
 
-      <div class="results" aria-live="polite">
-        <div class="result">
-          <p class="r-label">Tu hora real vale</p>
-          <p class="r-num" id="r-hora">—</p>
-          <p class="r-sub">contando trabajo + traslado</p>
-        </div>
-        <div class="result">
-          <p class="r-label">Horas que entregas al año</p>
-          <p class="r-num" id="r-anual">—</p>
-          <p class="r-sub" id="r-anual-sub">—</p>
-        </div>
-        <div class="result">
-          <p class="r-label">Horas despierto que te quedan al día</p>
-          <p class="r-num" id="r-libre">—</p>
-          <p class="r-sub">y casi siempre sin energía</p>
+        <div class="results" aria-live="polite">
+          <div class="result result-main">
+            <p class="r-label">Tu hora real vale</p>
+            <p class="r-num" id="r-hora">—</p>
+            <p class="r-sub">contando trabajo + traslado</p>
+          </div>
+          <div class="result">
+            <p class="r-label">Horas que entregas al año</p>
+            <p class="r-num" id="r-anual">—</p>
+            <p class="r-sub" id="r-anual-sub">—</p>
+          </div>
+          <div class="result">
+            <p class="r-label">Horas libres despierto al día</p>
+            <p class="r-num" id="r-libre">—</p>
+            <p class="r-sub">y casi siempre sin energía</p>
+          </div>
         </div>
       </div>
       <p class="calc-msg" id="r-msg"></p>
@@ -130,24 +170,25 @@
   <!-- 3b. CAPTURA DE CORREOS -->
   <section class="sec" id="guia">
     <div class="wrap">
-      <div class="lead-box">
-        <div>
+      <div class="lead-box rv">
+        <div class="lead-copy">
           <p class="kicker">Guía gratuita</p>
           <h2>Las 6 fugas que te mantienen trabajando mucho por poco</h2>
           <p>Un diagnóstico de 15 minutos para descubrir dónde se te escapan el tiempo, la energía y el dinero. Incluye:</p>
-          <ul>
+          <ul class="ticks">
             <li>Las señales de cada fuga, para que marques las tuyas.</li>
             <li>Tu fuga principal, calculada al momento.</li>
             <li>Una acción de 7 días por cada fuga.</li>
           </ul>
         </div>
         <form class="capture" id="capture" novalidate>
+          <p class="form-title">Te la envío a tu correo</p>
           <label class="field">
-            <span>Tu nombre</span>
+            <span class="field-label">Tu nombre</span>
             <input type="text" id="l-nombre" name="name" autocomplete="given-name" required>
           </label>
           <label class="field">
-            <span>Tu correo</span>
+            <span class="field-label">Tu correo</span>
             <input type="email" id="l-email" name="email" autocomplete="email" inputmode="email" required>
           </label>
           <label class="consent">
@@ -162,83 +203,140 @@
   </section>
 
   <!-- 4. EL SISTEMA -->
-  <section class="sec" id="sistema">
+  <section class="sec sec-alt" id="sistema">
     <div class="wrap">
-      <p class="kicker">La salida</p>
-      <h2>T · E · C · E · D · E</h2>
-      <p class="lead">Seis piezas en cadena. Cada una alimenta a la siguiente, y la última vuelve a empezar el ciclo, pero desde más arriba.</p>
+      <header class="sec-head rv">
+        <p class="kicker">La salida</p>
+        <h2>T · E · C · E · D · E</h2>
+        <p class="lead">Seis piezas en cadena. Cada una alimenta a la siguiente, y la última vuelve a empezar el ciclo, pero desde más arriba.</p>
+      </header>
 
-      <ol class="tecede">
-        <li class="step">
-          <span class="letter">T</span>
-          <div>
-            <h3>Tiempo</h3>
-            <p>Recuperas horas que hoy se escapan: identificas lo que te roba tiempo y lo cortas. Es el primer recurso maestro.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="letter">E</span>
-          <div>
-            <h3>Energía</h3>
-            <p>Tener horas no sirve si llegas agotado. Ordenas sueño, comida y descanso para que tu mente rinda.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="letter">C</span>
-          <div>
-            <h3>Claridad</h3>
-            <p>Con tiempo y energía puedes pensar. Ves qué problemas vale la pena resolver y cuál es tu camino.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="letter">E</span>
-          <div>
-            <h3>Enfoque</h3>
-            <p>Diriges esos recursos a desarrollar capacidades y habilidades concretas, no a diez cosas a la vez.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="letter">D</span>
-          <div>
-            <h3>Dinero</h3>
-            <p>Quien resuelve problemas de alto impacto cobra por el valor que entrega, no por las horas que está sentado.</p>
-          </div>
-        </li>
-        <li class="step">
-          <span class="letter">E</span>
-          <div>
-            <h3>Entorno</h3>
-            <p>El dinero te da acceso a un mejor entorno, y ese entorno te devuelve más tiempo y energía. El ciclo vuelve a empezar.</p>
-          </div>
-        </li>
-      </ol>
+      <div class="sys">
+        <figure class="ring rv" aria-hidden="true">
+          <svg viewBox="0 0 320 320">
+            <defs>
+              <linearGradient id="g-node" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9B2CF2"/><stop offset="1" stop-color="#5B1AA0"/>
+              </linearGradient>
+              <linearGradient id="g-track" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9B2CF2"/><stop offset="1" stop-color="#1EE7B7"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="160" cy="160" r="120"/>
+            <circle class="ring-flow" cx="160" cy="160" r="120" stroke="url(#g-track)"/>
+            <g class="ring-arrows">
+              <path d="M156 34l7 6-7 6" transform="rotate(30 160 160)"/>
+              <path d="M156 34l7 6-7 6" transform="rotate(90 160 160)"/>
+              <path d="M156 34l7 6-7 6" transform="rotate(150 160 160)"/>
+              <path d="M156 34l7 6-7 6" transform="rotate(210 160 160)"/>
+              <path d="M156 34l7 6-7 6" transform="rotate(270 160 160)"/>
+              <path d="M156 34l7 6-7 6" transform="rotate(330 160 160)"/>
+            </g>
+            <g class="ring-nodes">
+              <circle cx="160" cy="40" r="26"/><text x="160" y="40">T</text>
+              <circle cx="263.9" cy="100" r="26"/><text x="263.9" y="100">E</text>
+              <circle cx="263.9" cy="220" r="26"/><text x="263.9" y="220">C</text>
+              <circle cx="160" cy="280" r="26"/><text x="160" y="280">E</text>
+              <circle class="n-green" cx="56.1" cy="220" r="26"/><text class="t-green" x="56.1" y="220">D</text>
+              <circle cx="56.1" cy="100" r="26"/><text x="56.1" y="100">E</text>
+            </g>
+            <text class="ring-c1" x="160" y="150">Ciclo</text>
+            <text class="ring-c2" x="160" y="180">TECEDE</text>
+          </svg>
+          <figcaption>Cada vuelta te devuelve más de lo que invertiste.</figcaption>
+        </figure>
 
-      <div class="loop-good">
-        <p><strong>El círculo del estancamiento</strong> te quita recursos en cada vuelta.<br><strong>El ciclo TECEDE</strong> te devuelve más de los que invertiste.</p>
+        <ol class="tecede">
+          <li class="step rv">
+            <span class="letter">T</span>
+            <div class="step-body">
+              <p class="step-n">Paso 1</p>
+              <h3>Tiempo</h3>
+              <p>Recuperas horas que hoy se escapan: identificas lo que te roba tiempo y lo cortas. Es el primer recurso maestro.</p>
+            </div>
+          </li>
+          <li class="step rv">
+            <span class="letter">E</span>
+            <div class="step-body">
+              <p class="step-n">Paso 2</p>
+              <h3>Energía</h3>
+              <p>Tener horas no sirve si llegas agotado. Ordenas sueño, comida y descanso para que tu mente rinda.</p>
+            </div>
+          </li>
+          <li class="step rv">
+            <span class="letter">C</span>
+            <div class="step-body">
+              <p class="step-n">Paso 3</p>
+              <h3>Claridad</h3>
+              <p>Con tiempo y energía puedes pensar. Ves qué problemas vale la pena resolver y cuál es tu camino.</p>
+            </div>
+          </li>
+          <li class="step rv">
+            <span class="letter">E</span>
+            <div class="step-body">
+              <p class="step-n">Paso 4</p>
+              <h3>Enfoque</h3>
+              <p>Diriges esos recursos a desarrollar capacidades y habilidades concretas, no a diez cosas a la vez.</p>
+            </div>
+          </li>
+          <li class="step rv">
+            <span class="letter letter-green">D</span>
+            <div class="step-body">
+              <p class="step-n">Paso 5</p>
+              <h3>Dinero</h3>
+              <p>Quien resuelve problemas de alto impacto cobra por el valor que entrega, no por las horas que está sentado.</p>
+            </div>
+          </li>
+          <li class="step rv">
+            <span class="letter">E</span>
+            <div class="step-body">
+              <p class="step-n">Paso 6</p>
+              <h3>Entorno</h3>
+              <p>El dinero te da acceso a un mejor entorno, y ese entorno te devuelve más tiempo y energía. El ciclo vuelve a empezar.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="versus rv">
+        <div class="vs-card vs-bad">
+          <p class="vs-title">El círculo del estancamiento</p>
+          <p>Te quita recursos en cada vuelta.</p>
+        </div>
+        <div class="vs-card vs-good">
+          <p class="vs-title">El ciclo TECEDE</p>
+          <p>Te devuelve más de los que invertiste.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- 5. ENTORNOS -->
-  <section class="sec sec-alt" id="entorno">
+  <section class="sec" id="entorno">
     <div class="wrap">
-      <p class="kicker">Hacia dónde vas</p>
-      <h2>Un mejor entorno en los cuatro frentes</h2>
-      <p class="lead">El entorno no es un premio al final. Es lo que te permite seguir optimizando tus recursos maestros: tiempo y energía.</p>
-      <div class="grid4">
+      <header class="sec-head rv">
+        <p class="kicker">Hacia dónde vas</p>
+        <h2>Un mejor entorno en los cuatro frentes</h2>
+        <p class="lead">El entorno no es un premio al final. Es lo que te permite seguir optimizando tus recursos maestros: tiempo y energía.</p>
+      </header>
+      <div class="grid4 stagger rv">
         <article class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span>
           <h3>Físico</h3>
           <p>Mejor comida, mejor descanso, un espacio donde puedas concentrarte. Tu cuerpo es la base de tu rendimiento.</p>
         </article>
         <article class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
           <h3>Social</h3>
           <p>Personas que construyen, no que te frenan. Conversaciones que te suben de nivel.</p>
         </article>
         <article class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
           <h3>Digital</h3>
           <p>Herramientas que trabajan por ti y un celular que te ayuda, en lugar de robarte la atención.</p>
         </article>
         <article class="card">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/></svg></span>
           <h3>Mental</h3>
           <p>Calma, claridad y la seguridad de saber hacia dónde vas. Menos ruido, más dirección.</p>
         </article>
@@ -247,11 +345,13 @@
   </section>
 
   <!-- 6. PARA QUIÉN -->
-  <section class="sec" id="para-quien">
+  <section class="sec sec-alt" id="para-quien">
     <div class="wrap">
-      <p class="kicker">Sé honesto contigo</p>
-      <h2>¿Es para ti?</h2>
-      <div class="fit">
+      <header class="sec-head rv">
+        <p class="kicker">Sé honesto contigo</p>
+        <h2>¿Es para ti?</h2>
+      </header>
+      <div class="fit rv">
         <div class="fit-col fit-yes">
           <h3>Es para ti si…</h3>
           <ul>
@@ -275,23 +375,31 @@
   </section>
 
   <!-- 7. 100 PLAZAS -->
-  <section class="sec sec-alt" id="aplicar">
-    <div class="wrap narrow center">
-      <p class="kicker">La meta</p>
-      <h2>Ayudar a <span class="hl">100 personas</span> a salir del estancamiento</h2>
-      <p class="lead">No busco miles de seguidores. Busco 100 personas que quieran dejar de trabajar tanto por tan poco y estén listas para invertir en sí mismas.</p>
+  <section class="sec sec-apply" id="aplicar">
+    <div class="wrap apply-grid">
+      <div class="apply-copy rv">
+        <p class="kicker">La meta</p>
+        <h2>Ayudar a <span class="hl">100 personas</span> a salir del estancamiento</h2>
+        <p class="lead">No busco miles de seguidores. Busco 100 personas que quieran dejar de trabajar tanto por tan poco y estén listas para invertir en sí mismas.</p>
+        <ol class="next-steps">
+          <li>Llenas tres datos. Te toma un minuto.</li>
+          <li>Envías tu postulación por WhatsApp: el mensaje ya va escrito.</li>
+          <li>Conversamos para ver si el sistema encaja contigo.</li>
+        </ol>
+      </div>
 
-      <form class="apply" id="apply">
+      <form class="apply rv" id="apply">
+        <p class="form-title">Postula a tu plaza</p>
         <label class="field">
-          <span>Tu nombre</span>
+          <span class="field-label">Tu nombre</span>
           <input type="text" id="a-nombre" autocomplete="given-name" required>
         </label>
         <label class="field">
-          <span>¿A qué te dedicas hoy?</span>
+          <span class="field-label">¿A qué te dedicas hoy?</span>
           <input type="text" id="a-trabajo" placeholder="Ej.: vendedor, 10 horas al día" required>
         </label>
         <label class="field">
-          <span>¿Qué es lo que más te roba hoy?</span>
+          <span class="field-label">¿Qué es lo que más te roba hoy?</span>
           <select id="a-roba">
             <option>El tiempo: no me queda nada para mí</option>
             <option>La energía: llego agotado</option>
@@ -299,8 +407,11 @@
             <option>El dinero: no me alcanza para invertir en mí</option>
           </select>
         </label>
-        <button type="submit" class="btn btn-block">Postular por WhatsApp</button>
-        <p class="note">Se abre WhatsApp con tu mensaje listo. Tú decides si lo envías.</p>
+        <button type="submit" class="btn btn-block btn-lg">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          Postular por WhatsApp
+        </button>
+        <p class="note center">Se abre WhatsApp con tu mensaje listo. Tú decides si lo envías.</p>
       </form>
     </div>
   </section>
@@ -308,34 +419,71 @@
   <!-- 8. PREGUNTAS -->
   <section class="sec" id="preguntas">
     <div class="wrap narrow">
-      <h2>Preguntas frecuentes</h2>
-      <details>
-        <summary>¿Tengo que renunciar a mi trabajo?</summary>
-        <p>No. El primer paso es recuperar tiempo y energía dentro de tu situación actual. La salida se construye, no se salta al vacío.</p>
-      </details>
-      <details>
-        <summary>No tengo tiempo, ese es justo mi problema.</summary>
-        <p>Por eso el sistema empieza por la T. Lo primero es encontrar las horas que ya tienes y se te escapan, no añadirte más tareas.</p>
-      </details>
-      <details>
-        <summary>¿Qué habilidades voy a desarrollar?</summary>
-        <p>Las que resuelven problemas por los que alguien paga bien. Definimos juntos cuáles encajan contigo en la etapa de Claridad.</p>
-      </details>
-      <details>
-        <summary>¿Por qué solo 100 personas?</summary>
-        <p>Porque quiero acompañar de cerca a cada una y que el cambio sea real, no solo motivación de un día.</p>
-      </details>
+      <header class="sec-head center rv">
+        <p class="kicker">Dudas</p>
+        <h2>Preguntas frecuentes</h2>
+      </header>
+      <div class="faq rv">
+        <details>
+          <summary>¿Tengo que renunciar a mi trabajo?</summary>
+          <p>No. El primer paso es recuperar tiempo y energía dentro de tu situación actual. La salida se construye, no se salta al vacío.</p>
+        </details>
+        <details>
+          <summary>No tengo tiempo, ese es justo mi problema.</summary>
+          <p>Por eso el sistema empieza por la T. Lo primero es encontrar las horas que ya tienes y se te escapan, no añadirte más tareas.</p>
+        </details>
+        <details>
+          <summary>¿Qué habilidades voy a desarrollar?</summary>
+          <p>Las que resuelven problemas por los que alguien paga bien. Definimos juntos cuáles encajan contigo en la etapa de Claridad.</p>
+        </details>
+        <details>
+          <summary>¿Por qué solo 100 personas?</summary>
+          <p>Porque quiero acompañar de cerca a cada una y que el cambio sea real, no solo motivación de un día.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CIERRE -->
+  <section class="final" id="final">
+    <div class="wrap narrow center rv">
+      <h2>Deja de trabajar tanto por tan poco</h2>
+      <p class="lead">Recupera tus recursos maestros, tu tiempo y tu energía, e invierte en ti.</p>
+      <a href="#aplicar" class="btn btn-lg">Quiero una de las 100 plazas
+        <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
     </div>
   </section>
 
 </main>
 
 <footer class="foot">
-  <div class="wrap">
-    <p><strong>Sistema TECEDE</strong> · Tiempo · Energía · Claridad · Enfoque · Dinero · Entorno</p>
-    <p class="muted">Recupera tus recursos maestros. Invierte en ti.</p>
+  <div class="wrap foot-in">
+    <div>
+      <a href="#inicio" class="logo" aria-label="Sistema TECEDE, volver arriba">
+        <span class="logo-mark" aria-hidden="true">T</span>
+        <span>Sistema TECEDE</span>
+      </a>
+      <p class="muted">Recupera tus recursos maestros. Invierte en ti.</p>
+    </div>
+    <nav class="foot-nav" aria-label="Enlaces del pie">
+      <a href="#calculadora">Calculadora</a>
+      <a href="#guia">Guía gratuita</a>
+      <a href="#sistema">El sistema</a>
+      <a href="#aplicar">Postular</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <p>Tiempo · Energía · Claridad · Enfoque · Dinero · Entorno</p>
+    <p>© 2026 Sistema TECEDE · tecede.com</p>
   </div>
 </footer>
+
+<!-- Barra fija en el móvil: aparece al pasar el inicio y se oculta encima de los formularios -->
+<div class="mbar" id="mbar">
+  <p class="mbar-txt"><strong>Solo 100 plazas</strong><span>Postula por WhatsApp</span></p>
+  <a href="#aplicar" class="btn btn-sm">Quiero mi plaza</a>
+</div>
 
 <script src="site.js"></script>
 </body>

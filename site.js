@@ -8,8 +8,86 @@ const WHATSAPP = "51925965782";
 const ML_ACCOUNT = "2869440";
 const ML_FORM = "206885060143482862";
 
-// ===== Calculadora: valor real de la hora =====
+// Vídeo de la propuesta (arriba del todo). Rellena UNO de los dos; si ambos están
+// vacíos, el bloque del vídeo no aparece y la portada se ve igual de bien sin él.
+const VIDEO_YOUTUBE = "";     // Solo el código: de https://youtu.be/AbC123xyz → "AbC123xyz"
+const VIDEO_MP4 = "";         // O un archivo propio subido al repo, p. ej. "media/propuesta.mp4"
+const VIDEO_PORTADA = "";     // Imagen de portada opcional, p. ej. "media/portada.webp"
+const VIDEO_DURACION = "";    // Opcional, se muestra en la etiqueta: "3 min"
+const VIDEO_VERTICAL = false; // true si el vídeo está grabado en vertical (9:16)
+
 const $ = (id) => document.getElementById(id);
+
+// ===== Vídeo del hero: portada ligera, el reproductor se carga al pulsar =====
+(function video() {
+  const media = $("hero-media");
+  if (!media || (!VIDEO_YOUTUBE && !VIDEO_MP4)) return;
+  media.hidden = false;
+  if (VIDEO_VERTICAL) media.classList.add("is-vertical");
+  if (VIDEO_DURACION) $("video-dur").textContent = " · " + VIDEO_DURACION;
+
+  const poster = $("video-poster");
+  const portada = VIDEO_PORTADA || (VIDEO_YOUTUBE ? "https://i.ytimg.com/vi/" + VIDEO_YOUTUBE + "/hqdefault.jpg" : "");
+  if (portada) { poster.src = portada; poster.hidden = false; }
+
+  $("video-btn").addEventListener("click", () => {
+    let el;
+    if (VIDEO_YOUTUBE) {
+      el = document.createElement("iframe");
+      el.src = "https://www.youtube-nocookie.com/embed/" + VIDEO_YOUTUBE + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+      el.title = "Vídeo: la propuesta del Sistema TECEDE";
+      el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      el.allowFullscreen = true;
+    } else {
+      el = document.createElement("video");
+      el.src = VIDEO_MP4;
+      el.controls = true;
+      el.autoplay = true;
+      el.playsInline = true;
+      if (VIDEO_PORTADA) el.poster = VIDEO_PORTADA;
+    }
+    el.className = "video-frame";
+    media.replaceChildren(el);
+    if (el.focus) el.focus();
+  });
+})();
+
+// ===== Aparición suave al hacer scroll =====
+const rv = document.querySelectorAll(".rv");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  rv.forEach((el) => io.observe(el));
+} else {
+  rv.forEach((el) => el.classList.add("in"));
+}
+
+// ===== Cabecera y barra fija del móvil =====
+// La barra aparece al pasar el inicio y se esconde encima de los formularios.
+(function barras() {
+  const top = $("top");
+  const bar = $("mbar");
+  const hero = $("hero");
+  if (!top || !bar || !hero || !("IntersectionObserver" in window)) return;
+  const tapan = ["guia", "aplicar", "final"].map($).filter(Boolean);
+  const visible = new Set();
+  let heroVisible = true;
+  const pintar = () => {
+    top.classList.toggle("is-top", window.scrollY < 8);
+    bar.classList.toggle("show", !heroVisible && visible.size === 0);
+  };
+  new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; pintar(); }, { rootMargin: "-40% 0px 0px 0px" }).observe(hero);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    pintar();
+  });
+  tapan.forEach((el) => io.observe(el));
+  window.addEventListener("scroll", () => top.classList.toggle("is-top", window.scrollY < 8), { passive: true });
+  pintar();
+})();
+
+// ===== Calculadora: valor real de la hora =====
 const soles = (n) => "S/" + n.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const entero = (n) => Math.round(n).toLocaleString("es-PE");
 
